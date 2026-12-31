@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЮГОС — единая школьная система</title>
+<style>
+:root{
+  --bg:#0e1a33; --panel:#16244a; --panel2:#1d2f5e; --line:#2a3f74;
+  --text:#eef2fa; --muted:#a9b8d8; --accent:#ffb703; --accent2:#3b82c4;
+  --ok:#3ecf8e; --warn:#ffb703; --bad:#ff6b6b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"PT Sans",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.55}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.25}
+a{color:var(--accent)}
+button{font-family:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--text);cursor:pointer;transition:background .15s,transform .1s}
+button:hover{background:#25407e}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#1a1a1a;font-weight:bold}
+.btn-accent:hover{background:#ffc63a}
+.btn-small{font-size:13px;padding:5px 10px}
+.btn-danger{border-color:#8a3030;color:#ffb3b3}
+header{position:sticky;top:0;z-index:10;background:rgba(14,26,51,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.logo{font-weight:bold;font-size:20px;letter-spacing:1px;color:var(--accent)}
+.nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.nav a:hover{color:var(--text)}
+.nav .spacer{flex:1}
+.badge-admin{background:rgba(62,207,142,.15);border:1px solid var(--ok);color:var(--ok);font-size:13px;padding:4px 10px;border-radius:20px}
+.hero{padding:64px 0 48px;text-align:left;background:linear-gradient(180deg,#0e1a33 0%,#122449 100%)}
+.hero h1{font-size:52px;margin:0 0 10px;color:#fff}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:560px;font-size:18px}
+.hero .row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section h2{margin:0 0 6px;font-size:28px}
+section .sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.module{display:flex;flex-direction:column;gap:8px}
+.module .top{display:flex;align-items:center;gap:10px}
+.module .icon{width:40px;height:40px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--panel2)}
+.module h3{margin:0;font-size:17px}
+.module p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.module .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:12px;padding:3px 9px;border-radius:12px;border:1px solid var(--line);color:var(--muted)}
+.tag.done{color:var(--ok);border-color:var(--ok)}
+.tag.dream{color:var(--warn);border-color:var(--warn)}
+.idea-text{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;white-space:pre-wrap}
+ol li,ul li{margin-bottom:8px}
+.note{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .n{font-size:28px;font-weight:bold;color:var(--accent)}
+.stat .l{font-size:13px;color:var(--muted)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.bar-row .name{width:52px;flex:none}
+.bar-track{flex:1;height:16px;background:var(--panel2);border-radius:9px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:9px;transition:width .6s}
+.bar-row .val{width:52px;text-align:right;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:normal;text-transform:uppercase;font-size:12px;letter-spacing:.5px}
+form.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+form.panel .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,textarea,select{width:100%;font-family:inherit;font-size:15px;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:#0c1731;color:var(--text)}
+textarea{resize:vertical;min-height:90px}
+input,select{max-width:100%}
+.msg{padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+.msg.ok{background:rgba(62,207,142,.12);border:1px solid var(--ok);color:var(--ok)}
+.msg.err{background:rgba(255,107,107,.12);border:1px solid var(--bad);color:#ffb3b3}
+.diary-item{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+.diary-item .d{color:var(--muted);font-size:12px;margin-right:8px}
+.hidden{display:none!important}
+.admin-tools{background:rgba(255,183,3,.07);border:1px dashed var(--accent);border-radius:12px;padding:14px;margin-bottom:16px}
+footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.js .reveal.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:600px){.hero h1{font-size:36px}section{padding:32px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <span class="logo">ЮГОС</span>
+    <a href="#idea">Идея</a>
+    <a href="#modules">Модули</a>
+    <a href="#instructions">Инструкции</a>
+    <a href="#exams">Экзамены</a>
+    <a href="#diary">Дневник</a>
+    <span class="spacer"></span>
+    <span id="adminArea"></span>
+  </div>
+</header>
+
+<div class="wrap"><div id="registerPlace"></div><div id="loginPlace"></div></div>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>ЮГ<span>ОС</span></h1>
+    <p>Единая школьная образовательная система: журнал «Чудо объектов», «Школьный город», «Школьный Управдом» и подготовка к ВПР, ОГЭ и ЕГЭ — в одном месте.</p>
+    <div class="row">
+      <button class="btn-accent" onclick="document.getElementById('idea').scrollIntoView({behavior:'smooth'})">Узнать, что это</button>
+      <button onclick="document.getElementById('exams').scrollIntoView({behavior:'smooth'})">К экзаменам</button>
+    </div>
+  </div>
+</div>
+
+<section id="idea">
+  <div class="wrap">
+    <h2>Идея системы</h2>
+    <p class="sub">Что такое ЮГОС и зачем он нужен</p>
+    <div class="idea-text reveal" id="ideaText"></div>
+    <div style="margin-top:12px" class="admin-only">
+      <button class="btn-small" onclick="App.editIdea()">Править текст</button>
+    </div>
+    <div id="ideaFormPlace"></div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <h2>Модули системы</h2>
+    <p class="sub">Готовые части и планы — всё подключается к одному ядру</p>
+    <div class="grid reveal" id="moduleGrid"></div>
+    <div style="margin-top:14px" class="admin-only">
+      <button class="btn-small" onclick="App.showModuleForm()">+ Добавить модуль</button>
+    </div>
+    <div id="moduleFormPlace"></div>
+  </div>
+</section>
+
+<section id="instructions">
+  <div class="wrap">
+    <h2>Инструкции разработчика</h2>
+    <p class="sub">Чтобы правки вносить самому, без подсказок извне</p>
+    <div class="grid reveal" id="instrList"></div>
+    <div style="margin-top:14px" class="admin-only">
+      <button class="btn-small" onclick="App.showInstrForm()">+ Добавить инструкцию</button>
+    </div>
+    <div id="instrFormPlace"></div>
+  </div>
+</section>
+
+<section id="exams">
+  <div class="wrap">
+    <h2>Подготовка к экзаменам</h2>
+    <p class="sub">ВПР, ОГЭ и ЕГЭ: результаты и статистика. Записи вносит администратор.</p>
+    <div class="stats" id="statsBox"></div>
+    <div id="chartBox" class="reveal"></div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Ученик</th><th>Класс</th><th>Предмет</th><th>Экзамен</th><th>Балл</th><th>Дата</th><th></th></tr></thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+    <div class="admin-only" style="margin-top:16px">
+      <button class="btn-small" onclick="App.showResultForm()">+ Занести результат</button>
+    </div>
+    <div id="resultFormPlace"></div>
+  </div>
+</section>
+
+<section id="diary">
+  <div class="wrap">
+    <h2>Дневник разработчика</h2>
+    <p class="sub">Что делалось в системе и когда</p>
+    <div class="admin-only" style="margin-bottom:14px">
+      <button class="btn-small" onclick="App.showDiaryForm()">+ Запись в дневник</button>
+    </div>
+    <div id="diaryFormPlace"></div>
+    <div id="diaryList"></div>
+    <div style="margin-top:18px">
+      <button class="btn-small" onclick="App.exportAll()">Экспорт всех данных (JSON)</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">ЮГОС — единая школьная образовательная система. Данные хранятся в браузере этого компьютера.</div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const S = {
+  get(k,d){ try{ const v=JSON.parse(localStorage.getItem('yugos_'+k)); return v===null||v===undefined?d:v }catch(e){ return d } },
+  set(k,v){ localStorage.setItem('yugos_'+k, JSON.stringify(v)) }
+};
+function hash(str){ let h=5381; for(let i=0;i<str.length;i++){ h=((h<<5)+h+str.charCodeAt(i))>>>0 } return h.toString(36) }
+
+const ICONS = {
+  city:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="2"><path d="M3 21h18M5 21V9l4-3 4 3v12M13 21V5h6v16"/><path d="M8 12h1M8 16h1M16 9h1M16 13h1"/></svg>',
+  game:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3ecf8e" stroke-width="2"><rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="12" r="1"/><circle cx="18.5" cy="14" r="1"/></svg>',
+  box:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82c4" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+  exam:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg>',
+  medal:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-3 5 3-1.5-7"/></svg>',
+  teacher:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3ecf8e" stroke-width="2"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V17c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>',
+  gear:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a9b8d8" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>'
+};
+
+const data = {
+  idea: S.get('idea', {title:'ЮГОС — Юная Гражданская Образовательная Система',
+    text:'ЮГОС объединяет школьные проекты в одну вселенную: журнал учёта «Чудо объектов», электронный дневник «Школьный город», игру «Школьный Управдом» и подготовку к ВПР, ОГЭ и ЕГЭ. У каждого модуля своя задача, у системы — общее ядро: единые данные, единые правила, единый дневник разработчика.\n\nПравки в систему вносит администратор. Первым администратором становится тот, кто первым зарегистрируется — кнопка регистрации затем исчезает навсегда.'}),
+  modules: S.get('modules', [
+    {name:'Школьный город', desc:'Электронный дневник школьника: оценки, расписание, события.', status:'done', icon:'city', url:''},
+    {name:'Школьный Управдом', desc:'HTML-игра об управлении школьным домом.', status:'done', icon:'game', url:''},
+    {name:'Чудо объектов', desc:'Журнал учёта объектов с проверками, фото и паспортами.', status:'done', icon:'box', url:''},
+    {name:'Подготовка к ВПР/ОГЭ/ЕГЭ', desc:'Тренировочные задания и учёт результатов экзаменов.', status:'dream', icon:'exam', url:''},
+    {name:'Олимпиадные задачи', desc:'Банк задач и разборы для олимпиадной подготовки.', status:'dream', icon:'medal', url:''},
+    {name:'Тесты для учителей', desc:'Конструктор тестов и проверочных работ для учителей.', status:'dream', icon:'teacher', url:''}
+  ]),
+  instructions: S.get('instructions', [
+    {title:'Как выложить ЮГОС в интернет', steps:['Зарегистрироваться на netlify.com','Нажать Add new site → Deploy manually','Перетащить файл yugos.html в окно','Скопировать полученную ссылку','Вписать её в карточку модуля кнопкой «Править»']},
+    {title:'Как добавить модуль', steps:['Войти как администратор','Нажать «+ Добавить модуль»','Заполнить название, описание и статус','При желании вписать ссылку','Нажать «Сохранить»']},
+    {title:'Как занести результат экзамена', steps:['Войти как администратор','В разделе «Экзамены» нажать «+ Занести результат»','Заполнить ученика, класс, предмет и балл','Выбрать тип экзамена: ВПР, ОГЭ или ЕГЭ','Нажать «Сохранить» — статистика пересчитается сама']}
+  ]),
+  results: S.get('results', []),
+  diary: S.get('diary', [{d:new Date().toISOString(), t:'Система ЮГОС создана. Ядро запущено.'}])
+};
+
+let adminSet = localStorage.getItem('yugos_adminSet')==='1';
+let adminLogin = S.get('adminLogin', null);
+let session = sessionStorage.getItem('yugos_session')==='1';
+
+function isAdmin(){ return session }
+function logEvent(t){
+  data.diary.unshift({d:new Date().toISOString(), t:t});
+  S.set('diary', data.diary);
+}
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML }
+
+function renderAdmin(){
+  const a = document.getElementById('adminArea');
+  if(!adminSet){
+    a.innerHTML = '<button class="btn-small btn-accent" onclick="App.openRegister()">Зарегистрироваться</button>';
+  } else if(!session){
+    a.innerHTML = '<button class="btn-small" onclick="App.openLogin()">Войти</button>';
+  } else {
+    a.innerHTML = '<span class="badge-admin">Администратор: '+esc(adminLogin)+'</span> <button class="btn-small" onclick="App.logout()">Выйти</button>';
+  }
+  document.querySelectorAll('.admin-only').forEach(el=>{ el.classList.toggle('hidden', !isAdmin()) });
+  closePanel('registerPlace'); closePanel('loginPlace');
+}
+function openPanel(id, html){
+  ['registerPlace','loginPlace','ideaFormPlace','moduleFormPlace','instrFormPlace','resultFormPlace','diaryFormPlace'].forEach(p=>{
+    const el=document.getElementById(p); if(el && p!==id) el.innerHTML='';
+  });
+  document.getElementById(id).innerHTML = html;
+}
+function closePanel(id){ const el=document.getElementById(id); if(el) el.innerHTML='' }
+
+const App = {
+  openRegister(){
+    openPanel('registerPlace',
+      '<form class="panel" onsubmit="return App.doRegister(event)"><h3>Регистрация администратора</h3>'+
+      '<p class="note">Первый, кто зарегистрируется, становится единственным администратором системы. Кнопка регистрации после этого исчезает.</p>'+
+      '<div class="row"><div style="flex:1;min-width:180px"><label>Логин</label><input id="regLogin" required></div></div>'+
+      '<div class="row"><div style="flex:1;min-width:180px"><label>Пароль</label><input id="regPass1" type="password" required></div>'+
+      '<div style="flex:1;min-width:180px"><label>Повторите пароль</label><input id="regPass2" type="password" required></div></div>'+
+      '<div id="regMsg"></div><button class="btn-accent" type="submit">Стать администратором</button></form>');
+  },
+  doRegister(ev){
+    ev.preventDefault();
+    const l=document.getElementById('regLogin').value.trim();
+    const p1=document.getElementById('regPass1').value, p2=document.getElementById('regPass2').value;
+    const m=document.getElementById('regMsg');
+    if(l.length<3){ m.innerHTML='<div class="msg err">Логин — минимум 3 символа.</div>'; return false }
+    if(p1.length<4){ m.innerHTML='<div class="msg err">Пароль — минимум 4 символа.</div>'; return false }
+    if(p1!==p2){ m.innerHTML='<div class="msg err">Пароли не совпадают.</div>'; return false }
+    App.registerAdmin(l, p1);
+    return false;
+  },
+  registerAdmin(login, pass){
+    adminSet = true; S.set('adminSet', true);
+    adminLogin = login; S.set('adminLogin', login);
+    S.set('adminPass', hash(pass));
+    session = true; sessionStorage.setItem('yugos_session','1');
+    logEvent('Зарегистрирован администратор системы: '+login+'. Кнопка регистрации закрыта.');
+    renderAdmin(); renderDiary();
+  },
+  openLogin(){
+    openPanel('loginPlace',
+      '<form class="panel" onsubmit="return App.doLogin(event)"><h3>Вход администратора</h3>'+
+      '<div class="row"><div style="flex:1;min-width:180px"><label>Логин</label><input id="logLogin" required></div>'+
+      '<div style="flex:1;min-width:180px"><label>Пароль</label><input id="logPass" type="password" required></div></div>'+
+      '<div id="logMsg"></div><button class="btn-accent" type="submit">Войти</button></form>');
+  },
+  doLogin(ev){
+    ev.preventDefault();
+    const l=document.getElementById('logLogin').value.trim();
+    const p=document.getElementById('logPass').value;
+    const m=document.getElementById('logMsg');
+    if(l===adminLogin && hash(p)===S.get('adminPass','')){
+      session = true; sessionStorage.setItem('yugos_session','1');
+      logEvent('Вход администратора: '+l);
+      renderAdmin(); renderDiary();
+    } else {
+      m.innerHTML='<div class="msg err">Неверный логин или пароль. Администратор в системе один.</div>';
+    }
+    return false;
+  },
+  logout(){
+    session = false; sessionStorage.removeItem('yugos_session');
+    logEvent('Администратор '+adminLogin+' вышел из системы');
+    renderAdmin(); renderAll();
+  },
+
+  editIdea(){
+    openPanel('ideaFormPlace',
+      '<form class="panel" onsubmit="return App.saveIdea(event)"><label>Заголовок</label><input id="ideaTitle" value="'+esc(data.idea.title)+'">'+
+      '<label style="margin-top:10px">Текст</label><textarea id="ideaBody">'+esc(data.idea.text)+'</textarea>'+
+      '<div style="margin-top:12px"><button class="btn-accent" type="submit">Сохранить</button> '+
+      '<button type="button" onclick="closePanel(\'ideaFormPlace\')">Отмена</button></div></form>');
+  },
+  saveIdea(ev){
+    ev.preventDefault();
+    data.idea = {title:document.getElementById('ideaTitle').value, text:document.getElementById('ideaBody').value};
+    S.set('idea', data.idea);
+    logEvent('Изменён текст идеи системы');
+    renderIdea(); closePanel('ideaFormPlace'); return false;
+  },
+  renderIdea(){
+    const el=document.getElementById('ideaText');
+    el.innerHTML = '<h3 style="margin-top:0">'+esc(data.idea.title)+'</h3>'+esc(data.idea.text);
+  },
+
+  showModuleForm(){
+    openPanel('moduleFormPlace',
+      '<form class="panel" onsubmit="return App.saveModule(event)"><h3>Новый модуль</h3>'+
+      '<div class="row"><div style="flex:2;min-width:180px"><label>Название</label><input id="mName" required></div>'+
+      '<div style="flex:1;min-width:140px"><label>Статус</label><select id="mStatus"><option value="done">Готов</option><option value="dream">Мечта</option></select></div></div>'+
+      '<div class="row"><div style="flex:1"><label>Описание</label><input id="mDesc"></div></div>'+
+      '<div class="row"><div style="flex:1"><label>Ссылка (необязательно)</label><input id="mUrl" placeholder="https://..."></div></div>'+
+      '<div style="margin-top:6px"><button class="btn-accent" type="submit">Сохранить</button> '+
+      '<button type="button" onclick="closePanel(\'moduleFormPlace\')">Отмена</button></div></form>');
+  },
+  saveModule(ev){
+    ev.preventDefault();
+    data.modules.push({name:document.getElementById('mName').value, desc:document.getElementById('mDesc').value,
+      status:document.getElementById('mStatus').value, icon:'gear', url:document.getElementById('mUrl').value});
+    S.set('modules', data.modules);
+    logEvent('Добавлен модуль: '+data.modules[data.modules.length-1].name);
+    renderModules(); closePanel('moduleFormPlace'); return false;
+  },
+  editModule(i){
+    const m=data.modules[i];
+    openPanel('moduleFormPlace',
+      '<form class="panel" onsubmit="return App.updateModule(event,'+i+')"><h3>Правка модуля</h3>'+
+      '<div class="row"><div style="flex:2;min-width:180px"><label>Название</label><input id="mName" value="'+esc(m.name)+'" required></div>'+
+      '<div style="flex:1;min-width:140px"><label>Статус</label><select id="mStatus"><option value="done"'+(m.status==='done'?' selected':'')+'>Готов</option><option value="dream"'+(m.status==='dream'?' selected':'')+'>Мечта</option></select></div></div>'+
+      '<div class="row"><div style="flex:1"><label>Описание</label><input id="mDesc" value="'+esc(m.desc)+'"></div></div>'+
+      '<div class="row"><div style="flex:1"><label>Ссылка</label><input id="mUrl" value="'+esc(m.url)+'"></div></div>'+
+      '<div style="margin-top:6px"><button class="btn-accent" type="submit">Сохранить</button> '+
+      '<button type="button" onclick="closePanel(\'moduleFormPlace\')">Отмена</button></div></form>');
+  },
+  updateModule(ev,i){
+    ev.preventDefault();
+    data.modules[i] = {name:document.getElementById('mName').value, desc:document.getElementById('mDesc').value,
+      status:document.getElementById('mStatus').value, icon:data.modules[i].icon, url:document.getElementById('mUrl').value};
+    S.set('modules', data.modules);
+    logEvent('Изменён модуль: '+data.modules[i].name);
+    renderModules(); closePanel('moduleFormPlace'); return false;
+  },
+  removeModule(i){
+    const name=data.modules[i].name;
+    data.modules.splice(i,1); S.set('modules', data.modules);
+    logEvent('Удалён модуль: '+name);
+    renderModules();
+  },
+  renderModules(){
+    const g=document.getElementById('moduleGrid');
+    g.innerHTML = data.modules.map((m,i)=>{
+      const tag = m.status==='done' ? '<span class="tag done">Готов</span>' : '<span class="tag dream">Мечта</span>';
+      const link = m.url ? '<a href="'+esc(m.url)+'" target="_blank" rel="noopener">Открыть →</a>' : '';
+      const tools = isAdmin()
+        ? '<span class="tools"><button class="btn-small" onclick="App.editModule('+i+')">Править</button>'+
+          '<button class="btn-small btn-danger" onclick="App.removeModule('+i+')">Убрать</button></span>' : '';
+      return '<div class="card module"><div class="top"><span class="icon">'+(ICONS[m.icon]||ICONS.gear)+'</span>'+
+        '<h3>'+esc(m.name)+'</h3></div><p>'+esc(m.desc)+'</p>'+
+        '<div class="tools">'+tag+' '+link+tools+'</div></div>';
+    }).join('');
+  },
+
+  showInstrForm(){
+    openPanel('instrFormPlace',
+      '<form class="panel" onsubmit="return App.saveInstr(event)"><h3>Новая инструкция</h3>'+
+      '<label>Название</label><input id="iTitle" required>'+
+      '<label style="margin-top:10px">Шаги — каждый с новой строки</label><textarea id="iSteps" required></textarea>'+
+      '<div style="margin-top:12px"><button class="btn-accent" type="submit">Сохранить</button> '+
+      '<button type="button" onclick="closePanel(\'instrFormPlace\')">Отмена</button></div></form>');
+  },
+  saveInstr(ev){
+    ev.preventDefault();
+    const steps=document.getElementById('iSteps').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    data.instructions.push({title:document.getElementById('iTitle').value, steps:steps});
+    S.set('instructions', data.instructions);
+    logEvent('Добавлена инструкция: '+document.getElementById('iTitle').value);
+    renderInstructions(); closePanel('instrFormPlace'); return false;
+  },
+  removeInstr(i){
+    const t=data.instructions[i].title;
+    data.instructions.splice(i,1); S.set('instructions', data.instructions);
+    logEvent('Удалена инструкция: '+t);
+    renderInstructions();
+  },
+  renderInstructions(){
+    document.getElementById('instrList').innerHTML = data.instructions.map((ins,i)=>{
+      const del = isAdmin() ? '<button class="btn-small btn-danger" onclick="App.removeInstr('+i+')">Убрать</button>' : '';
+      return '<div class="card"><h3 style="margin-top:0">'+esc(ins.title)+'</h3><ol>'+
+        ins.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+del+'</div>';
+    }).join('');
+  },
+
+  showResultForm(){
+    openPanel('resultFormPlace',
+      '<form class="panel" onsubmit="return App.saveResult(event)"><h3>Новый результат</h3>'+
+      '<div class="row"><div style="flex:2;min-width:180px"><label>Ученик</label><input id="rFio" required></div>'+
+      '<div style="flex:1;min-width:90px"><label>Класс</label><input id="rKlass" required></div></div>'+
+      '<div class="row"><div style="flex:2;min-width:160px"><label>Предмет</label><input id="rPredmet" required></div>'+
+      '<div style="flex:1;min-width:110px"><label>Экзамен</label><select id="rTip"><option>ВПР</option><option>ОГЭ</option><option>ЕГЭ</option></select></div>'+
+      '<div style="flex:1;min-width:110px"><label>Балл</label><input id="rBall" type="number" min="0" max="100" required></div></div>'+
+      '<div class="row"><div style="flex:1;min-width:160px"><label>Дата</label><input id="rDate" type="date" required></div></div>'+
+      '<div id="resMsg"></div><button class="btn-accent" type="submit">Сохранить</button> '+
+      '<button type="button" onclick="closePanel(\'resultFormPlace\')">Отмена</button></form>');
+  },
+  saveResult(ev){
+    ev.preventDefault();
+    const r={fio:document.getElementById('rFio').value, klass:document.getElementById('rKlass').value,
+      predmet:document.getElementById('rPredmet').value, tip:document.getElementById('rTip').value,
+      ball:Number(document.getElementById('rBall').value), date:document.getElementById('rDate').value};
+    if(r.ball<0 || r.ball>100){ document.getElementById('resMsg').innerHTML='<div class="msg err">Балл — от 0 до 100.</div>'; return false }
+    data.results.push(r); S.set('results', data.results);
+    logEvent('Занесён результат: '+r.fio+', '+r.predmet+', '+r.tip+' — '+r.ball+' баллов');
+    renderResults(); closePanel('resultFormPlace'); return false;
+  },
+  addResult(r){ data.results.push(r); S.set('results', data.results); renderResults() },
+  removeResult(i){
+    const r=data.results[i];
+    data.results.splice(i,1); S.set('results', data.results);
+    logEvent('Удалён результат: '+r.fio+', '+r.predmet);
+    renderResults();
+  },
+  stats(){
+    const rs=data.results;
+    if(!rs.length) return {count:0, avg:0, best:null, worst:null, byTip:{}};
+    const balls=rs.map(r=>r.ball);
+    const best=rs.reduce((a,b)=>b.ball>a.ball?b:a);
+    const worst=rs.reduce((a,b)=>b.ball<a.ball?b:a);
+    const byTip={};
+    rs.forEach(r=>{ (byTip[r.tip]=byTip[r.tip]||[]).push(r.ball) });
+    Object.keys(byTip).forEach(t=>{ byTip[t]=Math.round(byTip[t].reduce((a,b)=>a+b,0)/byTip[t].length*10)/10 });
+    return {count:rs.length, avg:Math.round(balls.reduce((a,b)=>a+b,0)/balls.length*10)/10, best, worst, byTip};
+  },
+  renderResults(){
+    const st=App.stats();
+    document.getElementById('statsBox').innerHTML =
+      '<div class="stat"><div class="n">'+st.count+'</div><div class="l">результатов</div></div>'+
+      '<div class="stat"><div class="n">'+(st.count?st.avg:'—')+'</div><div class="l">средний балл</div></div>'+
+      '<div class="stat"><div class="n">'+(st.best?st.best.ball:'—')+'</div><div class="l">лучший'+(st.best?' — '+esc(st.best.fio):'')+'</div></div>'+
+      '<div class="stat"><div class="n">'+(st.worst?st.worst.ball:'—')+'</div><div class="l">худший'+(st.worst?' — '+esc(st.worst.fio):'')+'</div></div>';
+    const tips=['ВПР','ОГЭ','ЕГЭ'];
+    document.getElementById('chartBox').innerHTML = tips.map(t=>{
+      const v=st.byTip[t];
+      return '<div class="bar-row"><span class="name">'+t+'</span><span class="bar-track">'+
+        (v?'<span class="bar-fill" style="display:block;width:'+Math.min(v,100)+'%"></span>':'')+
+        '</span><span class="val">'+(v?v+' ср.':'нет данных')+'</span></div>';
+    }).join('');
+    const delAll = isAdmin();
+    document.getElementById('resultBody').innerHTML = data.results.length
+      ? data.results.map((r,i)=>'<tr><td>'+esc(r.fio)+'</td><td>'+esc(r.klass)+'</td><td>'+esc(r.predmet)+'</td>'+
+        '<td>'+esc(r.tip)+'</td><td><b>'+r.ball+'</b></td><td>'+esc(r.date)+'</td><td>'+
+        (delAll?'<button class="btn-small btn-danger" onclick="App.removeResult('+i+')">×</button>':'')+'</td></tr>').join('')
+      : '<tr><td colspan="7" style="color:var(--muted)">Пока нет результатов — их внесёт администратор.</td></tr>';
+  },
+
+  showDiaryForm(){
+    openPanel('diaryFormPlace',
+      '<form class="panel" onsubmit="return App.saveDiary(event)"><label>Текст записи</label>'+
+      '<textarea id="dText" required></textarea>'+
+      '<div style="margin-top:12px"><button class="btn-accent" type="submit">Добавить</button> '+
+      '<button type="button" onclick="closePanel(\'diaryFormPlace\')">Отмена</button></div></form>');
+  },
+  saveDiary(ev){
+    ev.preventDefault();
+    logEvent(document.getElementById('dText').value);
+    renderDiary(); closePanel('diaryFormPlace'); return false;
+  },
+  renderDiary(){
+    document.getElementById('diaryList').innerHTML = data.diary.map(e=>{
+      const d=new Date(e.d);
+      return '<div class="diary-item"><span class="d">'+d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'</span>'+esc(e.t)+'</div>';
+    }).join('');
+  },
+
+  exportAll(){
+    const blob=new Blob([JSON.stringify({idea:data.idea, modules:data.modules, instructions:data.instructions,
+      results:data.results, diary:data.diary, adminLogin:adminLogin}, null, 2)], {type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='yugos_data.json'; a.click();
+    logEvent('Выполнен экспорт данных ЮГОС');
+    renderDiary();
+  }
+};
+window.App = App;
+window.closePanel = closePanel;
+['renderIdea','renderModules','renderInstructions','renderResults','renderDiary'].forEach(n=>{
+  window[n] = function(){ return App[n].apply(App, arguments) };
+});
+
+function renderAll(){
+  renderIdea(); renderModules(); renderInstructions(); renderResults(); renderDiary(); renderAdmin();
+}
+renderAll();
+
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target) } }),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('vis'));
+}
+</script>
+</body>
+</html>
